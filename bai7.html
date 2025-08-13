@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h3>Giải phương trình bậc 2: ax² + bx + c = 0</h3>
+<label for="a2">Nhập a: </label>
+<input type="number" id="a2" step="any"><br><br>
+<label for="b2">Nhập b: </label>
+<input type="number" id="b2" step="any"><br><br>
+<label for="c2">Nhập c: </label>
+<input type="number" id="c2" step="any"><br><br>
+
+<button type="button" onclick="giaiPTBac2()">Giải phương trình bậc 2</button>
+
+<div id="resultPTB2"></div>
+
+<script>
+    function giaiPTBac2() {
+        let a = parseFloat(document.getElementById('a2').value);
+        let b = parseFloat(document.getElementById('b2').value);
+        let c = parseFloat(document.getElementById('c2').value);
+
+        if (a === 0) {
+            if (b === 0) {
+                if (c === 0) {
+                    document.getElementById('resultPTB2').innerText = "Phương trình có vô số nghiệm.";
+                } else {
+                    document.getElementById('resultPTB2').innerText = "Phương trình vô nghiệm.";
+                }
+            } else {
+                let x = -c / b;
+                document.getElementById('resultPTB2').innerHTML = "Phương trình bậc 1 với nghiệm: " + x;
+            }
+            return;
+        }
+
+        let delta = b * b - 4 * a * c;
+        if (delta < 0) {
+            document.getElementById('resultPTB2').innerText = "Phương trình vô nghiệm thực.";
+        } else if (delta === 0) {
+            let x = -b / (2 * a);
+            document.getElementById('resultPTB2').innerHTML = "Phương trình có nghiệm kép: " + x ;
+        } else {
+            let x1 = (-b + Math.sqrt(delta)) / (2 * a);
+            let x2 = (-b - Math.sqrt(delta)) / (2 * a);
+            document.getElementById('resultPTB2').innerHTML =
+                "Phương trình có 2 nghiệm phân biệt:<br>" +
+                `<b>x₁ = ${x1.toFixed(4)}</b><br>` +
+                `<b>x₂ = ${x2.toFixed(4)}</b>`;
+        }
+    }
+</script>
+
+</body>
+</html>

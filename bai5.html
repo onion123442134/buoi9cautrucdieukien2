@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<label for="canhA">Nhập cạnh a: </label>
+<input type="number" id="canhA"><br><br>
+
+<label for="canhB">Nhập cạnh b: </label>
+<input type="number" id="canhB"><br><br>
+
+<button type="button" onclick="tinhDienTich()">Tính diện tích tam giác vuông</button>
+
+<div id="result"></div>
+
+<script>
+    function tinhDienTich() {
+        let a = parseFloat(document.getElementById('canhA').value);
+        let b = parseFloat(document.getElementById('canhB').value);
+
+
+        let dienTich = (a * b) / 2;
+        document.getElementById('result').innerHTML =
+            "Diện tích tam giác vuông với hai cạnh kề " +a+ " và "+ b+ " là: "+ dienTich;
+    }
+</script>
+
+</body>
+</html>

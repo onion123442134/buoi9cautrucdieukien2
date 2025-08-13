@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <title>Tính thuế TNCN</title>
+</head>
+<body>
+<h2>Tính thuế thu nhập cá nhân</h2>
+<label>Thu nhập tính thuế (triệu VNĐ/năm):</label>
+<input type="number" id="income" /><br><br>
+<button onclick="tinhThue()">Tính thuế</button>
+<p id="ketquaThue"></p>
+
+<script>
+    function tinhThue() {
+        let thuNhap = parseFloat(document.getElementById("income").value);
+        let thue = 0;
+
+        if (thuNhap <= 60) {
+            thue = thuNhap * 0.05;
+        } else if (thuNhap <= 120) {
+            thue = 60 * 0.05 + (thuNhap - 60) * 0.10;
+        } else if (thuNhap <= 216) {
+            thue = 60 * 0.05 + 60 * 0.10 + (thuNhap - 120) * 0.15;
+        } else if (thuNhap <= 384) {
+            thue = 60 * 0.05 + 60 * 0.10 + 96 * 0.15 + (thuNhap - 216) * 0.20;
+        } else if (thuNhap <= 624) {
+            thue = 60 * 0.05 + 60 * 0.10 + 96 * 0.15 + 168 * 0.20 + (thuNhap - 384) * 0.25;
+        } else if (thuNhap <= 960) {
+            thue = 60 * 0.05 + 60 * 0.10 + 96 * 0.15 + 168 * 0.20 + 240 * 0.25 + (thuNhap - 624) * 0.30;
+        } else {
+            thue = 60 * 0.05 + 60 * 0.10 + 96 * 0.15 + 168 * 0.20 + 240 * 0.25 + 336 * 0.30 + (thuNhap - 960) * 0.35;
+        }
+
+        document.getElementById("ketquaThue").innerText =
+            "Thuế phải đóng: " + thue + "triệu VNĐ";
+    }
+</script>
+</body>
+</html>

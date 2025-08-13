@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Tính tiền điện</title>
+</head>
+<body>
+<label for="soKW">Nhập số kWh tiêu thụ: </label>
+<input type="number" id="soKW"><br><br>
+
+<button type="button" onclick="tinhTienDien()">Tính tiền điện</button>
+
+<div id="resultTienDien"></div>
+
+<script>
+    function tinhTienDien() {
+        let soKw = parseFloat(document.getElementById("soKW").value);
+        let tien = 0;
+        if (soKw <= 50) {
+            tien = soKw * 1984;
+        } else if (soKw <= 100) {
+            tien = 50 * 1984 + (soKw - 50) * 2050;
+        } else if (soKw <= 200) {
+            tien = 50 * 1984 + 50 * 2050 + (soKw - 100) * 2380;
+        } else if (soKw <= 300) {
+            tien = 50 * 1984 + 50 * 2050 + 100 * 2380 + (soKw - 200) * 2998;
+        } else if (soKw <= 400) {
+            tien = 50 * 1984 + 50 * 2050 + 100 * 2380 + 100 * 2998 + (soKw - 300) * 3350;
+        } else {
+            tien = 50 * 1984 + 50 * 2050 + 100 * 2380 + 100 * 2998 + 100 * 3350 + (soKw - 400) * 3460;
+        }
+
+        document.getElementById('resultTienDien').innerHTML =
+            "Số kWh tiêu thụ: " + soKw + "<br>" +
+            "Tiền điện phải trả: " + tien.toLocaleString('vi-VN') + "đồng";
+    }
+</script>
+
+</body>
+</html>

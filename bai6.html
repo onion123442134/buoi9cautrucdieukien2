@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h3>Giải phương trình bậc 1: ax + b = 0</h3>
+<label for="a1">Nhập a: </label>
+<input type="number" id="a1" step="any"><br><br>
+<label for="b1">Nhập b: </label>
+<input type="number" id="b1" step="any"><br><br>
+<button type="button" onclick="giaiPTBac1()">Giải phương trình bậc 1</button>
+
+<div id="resultPTB1"></div>
+
+<script>
+    function giaiPTBac1() {
+        let a = parseFloat(document.getElementById('a1').value);
+        let b = parseFloat(document.getElementById('b1').value);
+
+        if (a === 0) {
+            if (b === 0) {
+                document.getElementById('resultPTB1').innerText = "Phương trình có vô số nghiệm.";
+            } else {
+                document.getElementById('resultPTB1').innerText = "Phương trình vô nghiệm.";
+            }
+        } else {
+            let x = -b / a;
+            document.getElementById('resultPTB1').innerHTML = "Nghiệm của phương trình là: "+ x;
+        }
+    }
+</script>
+
+</body>
+</html>
